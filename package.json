@@ -1,0 +1,9 @@
+{
+  "name": "kim-ket",
+  "private": true,
+  "type": "module",
+  "description": "kimket.com. Static site; this file only runs the browser tests.",
+  "scripts": {
+    "test": "node tests/site.test.mjs"
+  }
+}

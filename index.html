@@ -255,6 +255,37 @@
   input:focus,textarea:focus,select:focus{outline:none;border-color:var(--terracotta);}
   textarea{resize:vertical;min-height:120px;}
   .form-note{font-size:.82rem;color:var(--ink-soft);}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  label small,legend small{font-weight:500;letter-spacing:0;opacity:.85;}
+  input[type=radio],input[type=checkbox]{width:auto;}
+  .mode{border:0;margin:0 0 .3rem;padding:4px;display:inline-flex;justify-self:start;background:var(--ground-2);border-radius:999px;}
+  .seg{position:relative;cursor:pointer;letter-spacing:0;}
+  .seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;}
+  .seg span{display:block;padding:.55em 1.15em;border-radius:999px;font-size:.92rem;font-weight:600;color:var(--ink-soft);transition:background .2s ease,color .2s ease;}
+  .seg input:checked + span{background:var(--paper);color:var(--sage-deep);box-shadow:0 1px 3px rgba(47,58,48,.18);}
+  .seg input:focus-visible + span{outline:2px solid var(--terracotta);outline-offset:2px;}
+  .book-fields{display:grid;gap:1.1rem;}
+  fieldset.group{border:0;margin:0;padding:0;display:grid;gap:.55rem;min-width:0;}
+  fieldset.group legend{font-size:.82rem;font-weight:600;letter-spacing:.04em;color:var(--ink-soft);padding:0;margin-bottom:.55rem;}
+  .choices{display:flex;flex-wrap:wrap;gap:.5rem;}
+  .practices{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));}
+  .choice{position:relative;cursor:pointer;letter-spacing:0;font-size:.95rem;font-weight:600;color:var(--ink);}
+  .choice input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;}
+  .choice span{display:flex;flex-direction:column;gap:.15rem;height:100%;padding:.65em .95em;border-radius:12px;background:var(--paper);
+    border:1.5px solid color-mix(in srgb,var(--sage) 30%, transparent);transition:border-color .2s ease,background .2s ease;}
+  .choice small{font-size:.8rem;font-weight:500;color:var(--ink-soft);}
+  .choice:hover span{border-color:color-mix(in srgb,var(--terracotta) 55%, transparent);}
+  .choice input:checked + span{border-color:var(--terracotta);background:color-mix(in srgb,var(--terracotta) 9%, var(--paper));box-shadow:inset 0 0 0 1px var(--terracotta);}
+  .choice input:focus-visible + span{outline:2px solid var(--terracotta);outline-offset:2px;}
+  .chips .choice span{padding:.45em .85em;border-radius:999px;font-size:.9rem;}
+  .check{display:flex;gap:.6rem;align-items:center;font-size:.95rem;font-weight:500;letter-spacing:0;color:var(--ink);cursor:pointer;}
+  .check input{accent-color:var(--terracotta);width:1.05rem;height:1.05rem;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  @media (max-width:560px){.two{grid-template-columns:1fr;}}
+  .summary{font-size:.92rem;color:var(--sage-deep);background:var(--paper);border-radius:10px;padding:.7em .9em;border-left:3px solid var(--clay);}
+  @media (min-width:881px){.reach .booking-card{position:sticky;top:110px;}}
+  .cal-alt{display:inline-block;margin-left:1rem;color:var(--sage-soft);font-size:.92rem;}
+  .cal-alt:hover{color:var(--paper);}
   .form-status{font-size:.95rem;font-weight:600;color:var(--sage-deep);}
   .form-status.err{color:var(--terracotta-text);}
 
@@ -493,7 +524,7 @@
     <div class="booking-card reveal">
       <span class="eyebrow" style="color:var(--clay)">Ready when you are</span>
       <h3>Book a session</h3>
-      <p>Choose a time that suits you and I will be in touch to confirm the details.</p>
+      <p>Tell me what you would like and when suits you, and I will be in touch to confirm a time.</p>
       <ul>
         <li>Available in person and online, wherever you are</li>
         <li>Sessions run 45 to 60 minutes</li>
@@ -501,37 +532,65 @@
         <li>New here? Reach out first and we will find the right fit</li>
       </ul>
       <a href="#contact" class="btn btn-light" id="schedule-link">Request a time</a>
+      <a href="#contact" class="cal-alt" id="request-link" hidden>Or send me a request</a>
     </div>
 
     <div class="reveal" id="contact">
-      <span class="eyebrow">Or send a note</span>
-      <h2 style="font-size:clamp(1.7rem,4vw,2.4rem);font-weight:300;margin:.4em 0 .8em;">Get in touch</h2>
+      <span class="eyebrow">Book or ask</span>
+      <h2 style="font-size:clamp(1.7rem,4vw,2.4rem);font-weight:300;margin:.4em 0 .8em;">Request a session</h2>
       <form id="contact-form" novalidate>
-        <div class="field">
-          <label for="name">Your name</label>
-          <input id="name" name="name" type="text" placeholder="First and last" required>
+        <fieldset class="mode">
+          <legend class="sr-only">What would you like to do?</legend>
+          <label class="seg"><input type="radio" name="mode" value="book" checked><span>Book a session</span></label>
+          <label class="seg"><input type="radio" name="mode" value="ask"><span>Ask a question</span></label>
+        </fieldset>
+
+        <div id="book-fields" class="book-fields">
+          <fieldset class="group">
+            <legend>Which practice?</legend>
+            <div class="choices practices" id="practices"></div>
+          </fieldset>
+          <fieldset class="group">
+            <legend>In person or online?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="format" value="In person"><span>In person</span></label>
+              <label class="choice"><input type="radio" name="format" value="Online"><span>Online</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="group">
+            <legend>Days that suit you <small>(optional)</small></legend>
+            <div class="choices chips" id="days"></div>
+          </fieldset>
+          <fieldset class="group">
+            <legend>Time of day <small>(optional)</small></legend>
+            <div class="choices chips" id="times"></div>
+          </fieldset>
+          <label class="check"><input type="checkbox" id="first"> This would be my first session with you</label>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="First and last" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required>
+          </div>
+        </div>
+        <div class="field" id="phone-field">
+          <label for="phone">Phone <small>(optional, if you prefer a text or call)</small></label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 555-0123">
         </div>
         <div class="field">
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" placeholder="you@email.com" required>
+          <label for="message" id="message-label">Anything I should know? <small>(optional)</small></label>
+          <textarea id="message" name="message" placeholder="Injuries, what you are hoping for, or anything on your mind..."></textarea>
         </div>
-        <div class="field">
-          <label for="interest">What are you drawn to?</label>
-          <select id="interest" name="interest">
-            <option>Yoga</option>
-            <option>Reiki</option>
-            <option>Meditation</option>
-            <option>Tarot reading</option>
-            <option>Not sure yet</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="message">Your message</label>
-          <textarea id="message" name="message" placeholder="Tell me a little about what you are looking for..."></textarea>
-        </div>
-        <button type="submit" class="btn btn-solid">Send message</button>
+        <p class="summary" id="summary" aria-live="polite" hidden></p>
+        <button type="submit" class="btn btn-solid" id="send-btn">Send booking request</button>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-        <p class="form-note">I usually reply within a day or two. Your details stay private.</p>
+        <p class="form-note" id="form-note">I usually reply within a day or two to confirm a time. Your details stay private.</p>
+        <noscript><p class="form-note">This form needs JavaScript. You can also email me at <a href="mailto:kimsokun.ket@gmail.com">kimsokun.ket@gmail.com</a>.</p></noscript>
       </form>
     </div>
   </div>
@@ -606,7 +665,7 @@
   /* ── Kim's details ─────────────────────────────────────────────────────
      Fill these in; anything left empty simply stays hidden, so the page is
      never broken or showing placeholders. */
-  const SITE = {
+  const SITE = Object.assign({
     email: "kimsokun.ket@gmail.com", // where contact-form messages go
     formspreeId: "",    // optional: free Formspree form ID (e.g. "xyzabcd") to send without opening an email app
     bookingUrl: "",     // her Google Calendar booking page link (Appointment schedule → Share → copy link); without one, "Request a time" goes to the contact form
@@ -617,7 +676,7 @@
     ],
     testimonials: [     // real words only, e.g. { quote: "…", who: "Sarah, Portland" }
     ]
-  };
+  }, window.SITE_OVERRIDES || {});
 
   const $ = (s) => document.querySelector(s);
   $('#year').textContent = new Date().getFullYear();
@@ -648,10 +707,11 @@
   // nav/footer links for sections that aren't shown
   document.querySelectorAll('[data-needs]').forEach((a) => { a.hidden = !SITE[a.dataset.needs].length; });
 
-  // booking
+  // booking: with a calendar link, the button opens it and the form stays as the alternative
   if (SITE.bookingUrl) {
     const b = $('#schedule-link');
-    b.href = SITE.bookingUrl; b.target = '_blank'; b.rel = 'noopener'; b.textContent = 'Open the calendar';
+    b.href = SITE.bookingUrl; b.target = '_blank'; b.rel = 'noopener'; b.textContent = 'Pick a time on my calendar';
+    $('#request-link').hidden = false;
   }
 
   // instagram
@@ -660,41 +720,114 @@
   document.querySelectorAll('[data-social="youtube"]').forEach((a) => { if (SITE.youtube) { a.href = SITE.youtube; a.hidden = false; } });
   if (SITE.youtube) $('#youtube').hidden = false;
 
-  // "Book yoga →" etc. pre-select that practice in the contact form
-  document.querySelectorAll('.svc-foot a').forEach((a) => a.addEventListener('click', () => {
-    const name = a.closest('.svc').querySelector('h3').textContent.trim().toLowerCase();
-    const opt = [...$('#interest').options].find((o) => o.text.toLowerCase().startsWith(name.split(' ')[0]));
-    if (opt) $('#interest').value = opt.value;
-  }));
+  // ── Booking request / question form ──────────────────────────────────
+  // Practices and prices come from the service cards above, so there is one place to change them.
+  const PRACTICES = [...document.querySelectorAll('.svc')].map((card) => {
+    const price = card.querySelector('.price');
+    return {
+      name: card.querySelector('h3').textContent.trim(),
+      price: price ? price.firstChild.textContent.trim() : '',
+      length: price && price.querySelector('small') ? price.querySelector('small').textContent.trim() : '',
+    };
+  });
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const choice = (type, name, value, label, sub) =>
+    `<label class="choice"><input type="${type}" name="${name}" value="${esc(value)}"><span>${esc(label)}${sub ? `<small>${esc(sub)}</small>` : ''}</span></label>`;
+  $('#practices').innerHTML = PRACTICES.map((p) => choice('radio', 'practice', p.name, p.name, [p.price, p.length].filter(Boolean).join(' · ')))
+    .concat(choice('radio', 'practice', 'Not sure yet', 'Not sure yet', 'We can talk it through')).join('');
+  $('#days').innerHTML = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => choice('checkbox', 'days', d, d)).join('');
+  $('#times').innerHTML = ['Morning', 'Afternoon', 'Evening'].map((t) => choice('checkbox', 'times', t, t)).join('');
 
-  // contact form: Formspree if set up, otherwise the visitor's email app
   const form = $('#contact-form'), status = $('#form-status');
+  const picked = (name) => [...form.querySelectorAll(`input[name="${name}"]:checked`)].map((i) => i.value);
+  const mode = () => (form.querySelector('input[name="mode"]:checked') || {}).value || 'book';
+  function setMode(m) {
+    form.querySelector(`input[name="mode"][value="${m}"]`).checked = true;
+    const book = m === 'book';
+    $('#book-fields').hidden = !book;
+    $('#message-label').innerHTML = book ? 'Anything I should know? <small>(optional)</small>' : 'Your question';
+    $('#message').placeholder = book ? 'Injuries, what you are hoping for, or anything on your mind...' : 'Ask me anything about sessions, prices or what to expect...';
+    $('#send-btn').textContent = book ? 'Send booking request' : 'Send question';
+    $('#form-note').textContent = book ? 'I usually reply within a day or two to confirm a time. Your details stay private.' : 'I usually reply within a day or two. Your details stay private.';
+    status.textContent = ''; status.classList.remove('err');
+    summarize();
+  }
+  function summarize() {
+    const el = $('#summary');
+    if (mode() !== 'book' || !picked('practice').length) { el.hidden = true; return; }
+    const days = picked('days'), times = picked('times');
+    el.textContent = 'Your request: ' + [picked('practice')[0], picked('format')[0],
+      days.length ? days.join(', ') : '', times.length ? times.join(', ').toLowerCase() : '',
+      $('#first').checked ? 'first session' : ''].filter(Boolean).join(' · ');
+    el.hidden = false;
+  }
+  function preselect(name) {
+    setMode('book');
+    const p = PRACTICES.find((x) => x.name.toLowerCase() === name.toLowerCase());
+    const input = form.querySelector(`input[name="practice"][value="${p ? p.name : 'Not sure yet'}"]`);
+    if (input) input.checked = true;
+    summarize();
+  }
+  form.addEventListener('change', (e) => { if (e.target.name === 'mode') setMode(e.target.value); else summarize(); });
+  // "Book yoga →" etc. choose that practice in the form
+  document.querySelectorAll('.svc-foot a').forEach((a) => {
+    a.setAttribute('href', '#contact');
+    a.addEventListener('click', () => preselect(a.closest('.svc').querySelector('h3').textContent.trim()));
+  });
+  ['#schedule-link', '#request-link'].forEach((sel) => $(sel).addEventListener('click', () => { if ($(sel).getAttribute('href') === '#contact') setMode('book'); }));
+
+  // Formspree if set up, otherwise the visitor's email app (window.__openMail lets the tests watch it).
+  const openMail = window.__openMail || ((url) => { location.href = url; });
+  function fail(msg, focusEl) {
+    status.textContent = msg; status.classList.add('err');
+    if (focusEl) focusEl.focus();
+  }
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     status.classList.remove('err');
+    const book = mode() === 'book';
     const name = $('#name').value.trim(), email = $('#email').value.trim();
-    if (!name || !/^\S+@\S+\.\S+$/.test(email)) {
-      status.textContent = 'Please add your name and a valid email so I can reply.'; status.classList.add('err');
-      (name ? $('#email') : $('#name')).focus(); return;
+    const phone = $('#phone').value.trim(), message = $('#message').value.trim();
+    if (book && !picked('practice').length) return fail('Please choose a practice, or "Not sure yet".', form.querySelector('input[name="practice"]'));
+    if (book && !picked('format').length) return fail('Please choose in person or online.', form.querySelector('input[name="format"]'));
+    if (!name) return fail('Please add your name so I know who I am writing to.', $('#name'));
+    if (!/^\S+@\S+\.\S+$/.test(email)) return fail('Please add a valid email so I can reply.', $('#email'));
+    if (!book && !message) return fail('Please write your question.', $('#message'));
+
+    const practice = picked('practice')[0] || '', format = picked('format')[0] || '';
+    const days = picked('days'), times = picked('times'), first = book && $('#first').checked;
+    const subject = book ? `Booking request: ${practice} · ${format}` : 'Question from kimket.com';
+    const lines = [`Name: ${name}`, `Email: ${email}`];
+    if (phone) lines.push(`Phone: ${phone}`);
+    if (book) {
+      const p = PRACTICES.find((x) => x.name === practice);
+      lines.push(`Practice: ${practice}${p ? ` (${[p.price, p.length].filter(Boolean).join(', ')})` : ''}`,
+        `Where: ${format}`, `Days: ${days.length ? days.join(', ') : 'Flexible'}`,
+        `Time of day: ${times.length ? times.join(', ') : 'Flexible'}`, `First session: ${first ? 'Yes' : 'No'}`);
     }
-    const data = { name, email, interest: $('#interest').value, message: $('#message').value.trim() };
+    const body = lines.join('\n') + (message ? `\n\n${message}` : '');
+
     if (SITE.formspreeId) {
       status.textContent = 'Sending…';
       try {
-        const r = await fetch('https://formspree.io/f/' + SITE.formspreeId, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...data, _subject: 'Session enquiry: ' + data.interest }) });
+        const payload = book
+          ? { request: 'Booking', name, email, phone, practice, format, days: days.join(', ') || 'Flexible', times: times.join(', ') || 'Flexible', first_session: first ? 'Yes' : 'No', message }
+          : { request: 'Question', name, email, phone, message };
+        const r = await fetch('https://formspree.io/f/' + SITE.formspreeId, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...payload, _subject: subject }) });
         if (!r.ok) throw new Error(r.status);
-        form.reset(); status.textContent = 'Thank you, your message is on its way. I will be in touch soon.';
+        form.reset(); setMode(book ? 'book' : 'ask');
+        status.textContent = book ? 'Thank you, your request is on its way. I will be in touch to confirm a time.' : 'Thank you, your question is on its way. I will be in touch soon.';
       } catch (err) {
-        status.textContent = 'Sorry, that did not send. Please try again' + (SITE.email ? ' or email ' + SITE.email : '') + '.'; status.classList.add('err');
+        fail('Sorry, that did not send. Please try again' + (SITE.email ? ' or email ' + SITE.email : '') + '.');
       }
     } else if (SITE.email) {
-      const body = `Name: ${data.name}\nEmail: ${data.email}\nInterested in: ${data.interest}\n\n${data.message}`;
-      location.href = 'mailto:' + SITE.email + '?subject=' + encodeURIComponent('Session enquiry: ' + data.interest) + '&body=' + encodeURIComponent(body);
-      status.textContent = 'Your email app should open with your message ready to send.';
+      openMail('mailto:' + SITE.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body));
+      status.textContent = 'Your email app should open with your ' + (book ? 'request' : 'question') + ' ready to send. Press send there to reach me.';
     } else {
-      status.textContent = 'The contact form is not connected yet.'; status.classList.add('err');
+      fail('The form is not connected yet.');
     }
   });
+  setMode('book');
 
   // mobile nav
   const toggle = $('.nav-toggle'), links = $('.nav-links');

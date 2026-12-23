@@ -1,6 +1,9 @@
 # GitHub Pages (Jekyll) settings. The site has no build step; this only keeps the
-# project-status notes off kimket.com.
+# project notes and the tests off kimket.com.
 exclude:
   - STATUS.md
   - STATUS_HISTORY.md
   - VERSION_HISTORY.md
+  - README.md
+  - package.json
+  - tests

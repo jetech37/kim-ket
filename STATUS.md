@@ -17,11 +17,16 @@ _Last updated: 2026-12-23_
   - an About section with her story, her Rishikesh Yogpeeth training and a training and certifications list;
   - four services with prices (the same in person or online);
   - a "Practice with me anytime" section with her YouTube logo and link;
-  - booking and contact, with Venmo, Cash App and Zelle listed;
+  - booking and contact, with Venmo, Cash App and Zelle listed (see the booking request form below);
   - an eight-question FAQ;
   - a YouTube link in the footer.
-- **Contact form:** opens the visitor's own email app, addressed to kimsokun.ket@gmail.com. Formspree support is built in but not connected.
-- **Booking:** "Request a time" leads to the contact form, because there's no booking link yet.
+- **Booking request form** (new 2026-12-23):
+  - a visitor picks a practice (with its price), in person or online, the days and times that suit them, and whether it's their first session;
+  - they can add a phone number and a note, and see a summary before sending;
+  - an "Ask a question" mode covers everything else;
+  - the "Book …" links on the service cards preselect the practice.
+- **Where requests go:** for now the form opens the visitor's own email app, with a subject like "Booking request: Reiki · Online", addressed to kimsokun.ket@gmail.com. With a Formspree ID it sends from the page instead; with a calendar link, "Request a time" opens her calendar and the form stays as the alternative.
+- **Tests:** `npm test` runs 10 browser tests of the page and the form, using the Playwright installed on the machine.
 - **Hidden until filled in:** the gallery and the testimonials section.
 
 ## What's next
@@ -46,4 +51,4 @@ Mostly content from Kim:
 
 ## Keeping this file
 
-Rewrite this file when the project's status changes. Before rewriting, append the current version to `STATUS_HISTORY.md` under its date. Record notable changes in `VERSION_HISTORY.md`. These files are kept off the published site by `_config.yml`.
+Rewrite this file when the project's status changes. Before rewriting, append the current version to `STATUS_HISTORY.md` under its date. Record notable changes in `VERSION_HISTORY.md`. These files, `README.md`, `package.json` and `tests/` are kept off the published site by `_config.yml`.

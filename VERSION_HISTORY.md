@@ -3,7 +3,17 @@
 Notable changes, newest first, taken from the git history. The site has no version numbers; it publishes whenever `main` changes.
 
 ## 2026-12-23
-- Added `STATUS.md`, `STATUS_HISTORY.md` and this file, kept off the published site by `_config.yml`, which replaces `.nojekyll`.
+- **Booking request form** in place of the general contact form:
+  - practice choices with prices, read from the service cards;
+  - in person or online, preferred days and time of day, and first-session;
+  - optional phone, a live summary, and an "Ask a question" mode;
+  - "Book …" links preselect the practice;
+  - email-app subject lines like "Booking request: Reiki · Online";
+  - Formspree and calendar-link paths ready.
+  
+  The booking card stays in view beside the form on wide screens.
+- First automated tests: `npm test`, 10 browser tests of the page and the form.
+- Added `STATUS.md`, `STATUS_HISTORY.md` and this file. `_config.yml` replaces `.nojekyll` and keeps them, the README and the tests off the published site.
 
 ## 2026-12-22
 - Kim's new headshot is her portrait and the link-preview image. The earlier mat photo stays in `photos/` for a future gallery.
