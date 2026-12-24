@@ -181,6 +181,44 @@ await test("phone width: no sideways scrolling, and the choices fit", async () =
   assert.deepEqual(p.errors, []);
 });
 
+await test("no accessibility violations (axe), on desktop and phone", async () => {
+  const AXE = readFileSync(require.resolve("axe-core/axe.min.js", { paths: [new URL(".", ROOT).pathname] }), "utf8");
+  for (const width of [1280, 390]) {
+    const p = await open({ width, height: 900 });
+    for (let y = 0; y < 12000; y += 600) { await p.evaluate((y) => scrollTo(0, y), y); await p.waitForTimeout(30); }
+    await p.addScriptTag({ content: AXE });
+    const v = await p.evaluate(async () => (await axe.run(document, { resultTypes: ["violations"] })).violations
+      .map((x) => `${x.impact} ${x.id}: ${x.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(", ")}`));
+    assert.deepEqual(v, [], `width ${width}`);
+  }
+});
+
+await test("Kim's headshot opens the page; the About section shows her on the mat", async () => {
+  const p = await open();
+  const hero = await p.$eval(".hero-photo img", (i) => ({ src: i.currentSrc, ok: i.complete && i.naturalWidth > 0, alt: i.alt }));
+  assert.ok(hero.ok, "hero photo loads"); assert.match(hero.src, /kim-headshot/); assert.ok(hero.alt.length > 5);
+  const about = await p.$eval("#portrait img", (i) => i.getAttribute("src"));
+  assert.equal(about, "photos/kim.jpg");
+});
+
+await test("structured data matches the visible services, prices and FAQ", async () => {
+  const p = await open();
+  const data = JSON.parse(await p.$eval("#structured-data", (s) => s.textContent));
+  const services = data["@graph"].filter((n) => n["@type"] === "Service");
+  const cards = await p.$$eval(".svc", (els) => els.map((s) => [s.querySelector("h3").textContent.trim(), s.querySelector(".price").firstChild.textContent.trim().replace("$", "")]));
+  assert.deepEqual(services.map((x) => [x.name, x.offers.price]), cards);
+  const faq = data["@graph"].find((n) => n["@type"] === "FAQPage");
+  assert.equal(faq.mainEntity.length, await p.locator(".faq-item").count());
+  assert.ok(data["@graph"].some((n) => n["@type"] === "Person" && n.name === "Kim Ket"));
+});
+
+await test("robots.txt and sitemap.xml point search engines at kimket.com", async () => {
+  const robots = readFileSync(new URL("robots.txt", ROOT), "utf8");
+  const sitemap = readFileSync(new URL("sitemap.xml", ROOT), "utf8");
+  assert.match(robots, /Sitemap: https:\/\/kimket\.com\/sitemap\.xml/);
+  assert.match(sitemap, /<loc>https:\/\/kimket\.com\/<\/loc>/);
+});
+
 await browser.close();
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exitCode = failed ? 1 : 0;

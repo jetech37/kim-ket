@@ -76,6 +76,8 @@
   }
   a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--terracotta);outline-offset:3px;border-radius:6px;}
   [hidden]{display:none!important;}
+  .skip{position:absolute;left:1rem;top:-3rem;z-index:100;background:var(--sage-deep);color:var(--paper);padding:.6rem 1rem;border-radius:8px;font-weight:600;}
+  .skip:focus{top:1rem;}
 
   /* ---------- buttons ---------- */
   .btn{
@@ -85,8 +87,8 @@
     border:1.5px solid transparent;cursor:pointer;
     transition:transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
   }
-  .btn-solid{background:var(--terracotta);color:var(--paper);}
-  .btn-solid:hover{transform:translateY(-2px);background:#a64f2e;}
+  .btn-solid{background:#A14E2C;color:var(--paper);} /* 5:1 with the paper text */
+  .btn-solid:hover{transform:translateY(-2px);background:#87401F;}
   .btn-ghost{border-color:var(--sage-deep);color:var(--sage-deep);}
   .btn-ghost:hover{transform:translateY(-2px);background:var(--sage-deep);color:var(--paper);}
   .btn-light{border-color:var(--sage-soft);color:var(--paper);}
@@ -130,16 +132,21 @@
   .hero-cta{display:flex;gap:.9rem;flex-wrap:wrap;}
 
   /* breathing motif */
-  .breath{position:relative;display:grid;place-items:center;aspect-ratio:1;max-width:440px;margin:0 auto;width:100%;}
-  .breath svg{width:100%;height:auto;color:var(--sage);}
-  .breath .ring{transform-origin:center;animation:breathe 9s ease-in-out infinite;}
-  .breath .ring.r2{animation-delay:-3s;opacity:.6;}
-  .breath .ring.r3{animation-delay:-6s;opacity:.35;}
+  .hero-photo{position:relative;margin:0 auto;width:100%;max-width:400px;}
+  .hero-photo::before{content:"";position:absolute;inset:-6% -8% 8% 8%;border-radius:999px 999px 24px 24px;
+    border:1.5px solid color-mix(in srgb,var(--sage) 45%,transparent);animation:arch-breathe 9s ease-in-out infinite;}
+  @keyframes arch-breathe{0%,100%{transform:scale(.97);opacity:.9;}50%{transform:scale(1.02);opacity:.35;}}
+  .hero-photo .arch{position:relative;border-radius:999px 999px 18px 18px;overflow:hidden;aspect-ratio:4/5;
+    box-shadow:0 30px 60px -34px rgba(47,58,48,.6);background:var(--ground-2);}
+  .hero-photo img{display:block;width:100%;height:100%;object-fit:cover;}
+  .hero-badge{position:absolute;left:-1.2rem;bottom:1.6rem;display:grid;gap:.15rem;background:var(--paper);border-radius:14px;
+    padding:.75rem 1rem;box-shadow:0 14px 30px -18px rgba(47,58,48,.55);font-size:.82rem;color:var(--ink-soft);max-width:15rem;}
+  .hero-badge b{font-family:var(--display);font-weight:500;font-size:1.05rem;color:var(--sage-deep);}
   @keyframes breathe{
     0%,100%{transform:scale(.82);opacity:.85;}
     50%{transform:scale(1);opacity:.3;}
   }
-  .breath .glyph{color:var(--terracotta);}
+  @media (prefers-reduced-motion:reduce){.hero-photo::before{animation:none;}}
 
   /* ---------- section scaffolding ---------- */
   section{position:relative;}
@@ -180,7 +187,7 @@
   .faq-item[open] summary::after{transform:translateY(-50%) rotate(45deg);}
   .faq-item summary:focus-visible{outline:2px solid var(--terracotta);outline-offset:4px;border-radius:6px;}
   .faq-item p{margin:0 0 1.1rem;color:var(--ink-soft);line-height:1.6;}
-  .faq-grid .sec-head a{color:var(--terracotta);}
+  .faq-grid .sec-head a{color:var(--terracotta-text);text-decoration:underline;text-underline-offset:3px;}
   @media (max-width:880px){.faq-grid{grid-template-columns:1fr}}
   /* ---------- youtube ---------- */
   .yt-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;}
@@ -188,7 +195,7 @@
   .yt-body h2{font-size:clamp(1.9rem,4.4vw,2.9rem);font-weight:300;margin-bottom:.5em;}
   .yt-body p{color:var(--ink-soft);font-size:1.08rem;margin-bottom:1.4em;}
   @media (max-width:860px){.yt-grid{grid-template-columns:1fr}.yt-logo{max-width:260px}}
-  .about-body .sig{font-family:var(--display);font-style:italic;font-size:1.4rem;color:var(--terracotta);margin-top:.4em;}
+  .about-body .sig{font-family:var(--display);font-style:italic;font-size:1.4rem;color:var(--terracotta-text);margin-top:.4em;}
 
   /* ---------- services ---------- */
   .services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1.1rem,2.5vw,1.6rem);}
@@ -256,7 +263,7 @@
   textarea{resize:vertical;min-height:120px;}
   .form-note{font-size:.82rem;color:var(--ink-soft);}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
-  label small,legend small{font-weight:500;letter-spacing:0;opacity:.85;}
+  label small,legend small{font-weight:500;letter-spacing:0;}
   input[type=radio],input[type=checkbox]{width:auto;}
   .mode{border:0;margin:0 0 .3rem;padding:4px;display:inline-flex;justify-self:start;background:var(--ground-2);border-radius:999px;}
   .seg{position:relative;cursor:pointer;letter-spacing:0;}
@@ -296,7 +303,7 @@
   .foot-links{display:flex;gap:1.3rem;flex-wrap:wrap;}
   .foot-links a{font-size:.9rem;color:var(--sage-soft);transition:color .2s;}
   .foot-links a:hover{color:var(--paper);}
-  .foot-fine{width:100%;border-top:1px solid color-mix(in srgb,var(--sage) 35%,transparent);margin-top:2rem;padding-top:1.4rem;font-size:.8rem;color:color-mix(in srgb,var(--sage-soft) 80%,transparent);}
+  .foot-fine{width:100%;border-top:1px solid color-mix(in srgb,var(--sage) 35%,transparent);margin-top:2rem;padding-top:1.4rem;font-size:.8rem;color:var(--sage-soft);}
 
   /* ---------- reveal animation ---------- */
   .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .8s ease;}
@@ -305,7 +312,9 @@
   /* ---------- responsive ---------- */
   @media (max-width:880px){
     .hero-grid,.about-grid,.reach{grid-template-columns:1fr;}
-    .breath{order:-1;max-width:320px;}
+    .hero-photo{order:-1;max-width:250px;margin-bottom:1.6rem;}
+    .hero-badge{left:50%;transform:translateX(-50%);bottom:-1.5rem;width:max-content;max-width:calc(100vw - 2*var(--gut));text-align:center;padding:.55rem .9rem;}
+    .hero-badge b{font-size:.95rem;}
     .services-grid,.quotes{grid-template-columns:1fr;}
     .gallery{grid-template-columns:repeat(2,1fr);}
     .nav-links{
@@ -326,11 +335,12 @@
 <body>
 
 <!-- ============ NAV ============ -->
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="nav-inner">
     <a href="#top" class="brand">Kim Ket<span>.</span></a>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
-    <nav class="nav-links" id="nav-links">
+    <nav class="nav-links" id="nav-links" aria-label="Main">
       <a href="#about">About</a>
       <a href="#services">Services</a>
       <a href="#gallery" data-needs="photos">Gallery</a>
@@ -342,6 +352,7 @@
 </header>
 
 <!-- ============ HERO ============ -->
+<main id="main">
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div class="reveal">
@@ -353,22 +364,15 @@
         <a href="#about" class="btn btn-ghost">Read my story</a>
       </div>
     </div>
-    <div class="breath reveal" aria-hidden="true">
-      <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.1">
-        <circle class="ring" cx="100" cy="100" r="86"/>
-        <circle class="ring r2" cx="100" cy="100" r="66"/>
-        <circle class="ring r3" cx="100" cy="100" r="46"/>
-        <g class="glyph" stroke-width="1.4">
-          <!-- simple lotus -->
-          <path d="M100 132c0-22 0-38 0-46"/>
-          <path d="M100 86c-9 6-15 18-15 30 9 0 15-6 15-14"/>
-          <path d="M100 86c9 6 15 18 15 30-9 0-15-6-15-14"/>
-          <path d="M100 86c-18 2-30 14-32 30 14 2 26-4 30-16"/>
-          <path d="M100 86c18 2 30 14 32 30-14 2-26-4-30-16"/>
-          <path d="M72 116c8 4 18 4 28 0 10 4 20 4 28 0"/>
-        </g>
-      </svg>
-    </div>
+    <figure class="hero-photo reveal">
+      <div class="arch">
+        <picture>
+          <source srcset="photos/kim-headshot.webp" type="image/webp">
+          <img src="photos/kim-headshot-720.jpg" width="720" height="900" alt="Kim Ket smiling in a sunlit studio" fetchpriority="high">
+        </picture>
+      </div>
+      <figcaption class="hero-badge"><b>Trauma informed</b><span>Teaching since 2016 · in person &amp; online</span></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -522,7 +526,7 @@
 <section class="band" id="book">
   <div class="wrap reach">
     <div class="booking-card reveal">
-      <span class="eyebrow" style="color:var(--clay)">Ready when you are</span>
+      <span class="eyebrow" style="color:#D9A27C">Ready when you are</span>
       <h3>Book a session</h3>
       <p>Tell me what you would like and when suits you, and I will be in touch to confirm a time.</p>
       <ul>
@@ -641,11 +645,13 @@
   </div>
 </section>
 
+</main>
+
 <!-- ============ FOOTER ============ -->
 <footer>
   <div class="wrap foot-inner">
     <div class="foot-brand">Kim Ket</div>
-    <nav class="foot-links">
+    <nav class="foot-links" aria-label="Footer">
       <a href="#about">About</a>
       <a href="#services">Services</a>
       <a href="#gallery" data-needs="photos">Gallery</a>
@@ -671,7 +677,7 @@
     bookingUrl: "",     // her Google Calendar booking page link (Appointment schedule → Share → copy link); without one, "Request a time" goes to the contact form
     youtube: "https://www.youtube.com/@flowithkimket", // her channel, FlowithKimKet
     instagram: "",      // e.g. "https://instagram.com/yourhandle"
-    portrait: "photos/kim-headshot.jpg", // 4:5 works best
+    portrait: "photos/kim.jpg", // About photo, 4:5 works best (her headshot is at the top of the page)
     photos: [           // e.g. { src: "photos/studio.jpg", alt: "Mats and candles in the studio" }
     ],
     testimonials: [     // real words only, e.g. { quote: "…", who: "Sarah, Portland" }
@@ -828,6 +834,40 @@
     }
   });
   setMode('book');
+
+  // ── Structured data for search engines, built from what the page shows ──
+  // (service cards and FAQ), so it never disagrees with the visible content.
+  (function structuredData() {
+    const amount = (t) => (String(t).match(/\d+(?:\.\d+)?/) || [''])[0];
+    const person = {
+      '@type': 'Person', '@id': 'https://kimket.com/#kim', name: 'Kim Ket', url: 'https://kimket.com/',
+      image: 'https://kimket.com/photos/kim-headshot.jpg',
+      jobTitle: 'Trauma-informed yoga teacher, Reiki practitioner and meditation guide',
+      knowsAbout: ['Yoga', 'Reiki', 'Meditation', 'Tarot', 'Ayurveda'],
+      sameAs: SITE.youtube ? [SITE.youtube] : undefined,
+    };
+    const services = [...document.querySelectorAll('.svc')].map((card) => {
+      const price = card.querySelector('.price');
+      return {
+        '@type': 'Service', name: card.querySelector('h3').textContent.trim(),
+        description: card.querySelector('p').textContent.trim(),
+        provider: { '@id': 'https://kimket.com/#kim' }, areaServed: 'Online and in person',
+        offers: price ? { '@type': 'Offer', price: amount(price.firstChild.textContent), priceCurrency: 'USD',
+          description: price.querySelector('small') ? price.querySelector('small').textContent.trim() : undefined } : undefined,
+      };
+    });
+    const faq = {
+      '@type': 'FAQPage',
+      mainEntity: [...document.querySelectorAll('.faq-item')].map((d) => ({
+        '@type': 'Question', name: d.querySelector('summary').textContent.trim(),
+        acceptedAnswer: { '@type': 'Answer', text: d.querySelector('p').textContent.trim() },
+      })),
+    };
+    const el = document.createElement('script');
+    el.type = 'application/ld+json'; el.id = 'structured-data';
+    el.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': [person, ...services, faq] });
+    document.head.appendChild(el);
+  })();
 
   // mobile nav
   const toggle = $('.nav-toggle'), links = $('.nav-links');
