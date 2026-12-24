@@ -10,11 +10,11 @@ _Last updated: 2026-12-24_
 - **Images:** photos are in `photos/`; her FlowithKimKet logo and the site icons are in `assets/`.
 - **Tests:** `npm install`, then `npm test` runs 17 browser tests, including an automated accessibility check (axe). They use the Playwright installed on the machine and run locally, not in GitHub Actions.
 
-## Ready to go live (waiting on Jet's yes)
+## Released 2026-12-24 (now live)
 
-Branch **`overnight/polish`** holds all of the night's work on her site. Its 17 tests pass, and it hasn't been merged, because merging publishes to Kim's live site.
+Released to kimket.com on 2026-12-24 at Jet's request ("release anything unreleased"); `main` was fast-forwarded from the `overnight/polish` branch, which has since been deleted. Its 17 tests passed before release, and the live page was checked in a browser afterwards with no errors. The FAQ was unchanged by this release.
 
-1. **Booking request form** (from the `ambition/booking-request` branch, already included):
+1. **Booking request form:**
    - a visitor picks a practice with its price, in person or online, the days and time of day that suit them, and whether it's a first session;
    - they can add a phone number and a note, see a summary, and send;
    - an "Ask a question" mode covers everything else, and the "Book …" links preselect the practice;
@@ -27,13 +27,7 @@ Branch **`overnight/polish`** holds all of the night's work on her site. Its 17 
    - `robots.txt` and `sitemap.xml`;
    - structured data (Kim as a Person, each service with its price, the FAQ), generated from what the page shows so it can't disagree with it.
 
-**Jet's one-line yes:** "Merge kim-ket overnight/polish into main." That fast-forwards `main` to the branch, and kimket.com updates a minute or two later.
-
-**Why this branch still exists:** Jet wants `main` as the only branch. The plan was to save this work as a tag and delete the branch, but this session's GitHub access refuses tag pushes, so the branch stays. It goes away once it's merged, or once Jet tags it himself.
-
-## Live now (main)
-
-The live site has the headshot in About, credentials, FAQ, the YouTube section, payment methods and the original contact form (which opens the visitor's email app).
+Also live from before: credentials, FAQ, the YouTube section and payment methods.
 
 ## What's next (needs Kim)
 
@@ -52,7 +46,6 @@ The live site has the headshot in About, credentials, FAQ, the YouTube section, 
 
 ## Blocked or waiting on Jet
 
-- **Merge:** the yes above.
 - **Enforce HTTPS:** kim-ket repo → Settings → Pages → **Enforce HTTPS**. `http://kimket.com` still loads without redirecting.
 - **Kim's items:** collect items 1–6 above from Kim.
 

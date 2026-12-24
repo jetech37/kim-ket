@@ -2,7 +2,7 @@
 
 Notable changes, newest first, taken from the git history. The site has no version numbers; it publishes whenever `main` changes.
 
-## 2026-12-24 (branch `overnight/polish`, not yet live)
+## 2026-12-24 (released 2026-12-24)
 - Kim's headshot, in an arched frame with a "Trauma informed" badge, replaces the line drawing at the top; About shows her on the mat. WebP and smaller JPEG versions for speed.
 - Accessibility to WCAG AA: button and text contrast, a main landmark, a skip link, labelled navigation, underlined in-text links. axe reports zero violations.
 - Search: `robots.txt`, `sitemap.xml`, and structured data generated from the page (Person, each service with its price, the FAQ).
