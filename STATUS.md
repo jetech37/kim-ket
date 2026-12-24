@@ -8,11 +8,11 @@ _Last updated: 2026-12-24_
 
 - **Page:** everything is in `index.html`. Kim's adjustable details (email, Formspree form, booking link, YouTube, About photo, gallery photos, testimonials) are in the `SITE` settings block near the bottom; anything left empty stays hidden.
 - **Images:** photos are in `photos/`; her FlowithKimKet logo and the site icons are in `assets/`.
-- **Tests:** `npm install`, then `npm test` runs 16 browser tests, including an automated accessibility check (axe). They use the Playwright installed on the machine and run locally, not in GitHub Actions.
+- **Tests:** `npm install`, then `npm test` runs 17 browser tests, including an automated accessibility check (axe). They use the Playwright installed on the machine and run locally, not in GitHub Actions.
 
 ## Ready to go live (waiting on Jet's yes)
 
-Branch **`overnight/polish`** holds two rounds of work. Its 16 tests pass, and it hasn't been merged, because merging publishes to Kim's live site.
+Branch **`overnight/polish`** holds two rounds of work. Its 17 tests pass, and it hasn't been merged, because merging publishes to Kim's live site.
 
 1. **Booking request form** (from the `ambition/booking-request` branch, already included):
    - a visitor picks a practice with its price, in person or online, the days and time of day that suit them, and whether it's a first session;

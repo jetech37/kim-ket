@@ -233,6 +233,16 @@ await test("link previews use a 1200x630 share card that exists", async () => {
   assert.equal(await p.$eval('meta[name="twitter:card"]', (m) => m.content), "summary_large_image");
 });
 
+await test("the skip link is fully hidden until a keyboard user reaches it", async () => {
+  for (const width of [390, 1280]) {
+    const p = await open({ width, height: 800 });
+    assert.ok((await p.$eval(".skip", (a) => a.getBoundingClientRect().bottom)) <= 0, `${width}px: hidden`);
+    await p.keyboard.press("Tab");
+    const r = await p.$eval(".skip", (a) => [document.activeElement === a, a.getBoundingClientRect().top]);
+    assert.ok(r[0] && r[1] >= 0, `${width}px: shown on Tab`);
+  }
+});
+
 await test("robots.txt and sitemap.xml point search engines at kimket.com", async () => {
   const robots = readFileSync(new URL("robots.txt", ROOT), "utf8");
   const sitemap = readFileSync(new URL("sitemap.xml", ROOT), "utf8");

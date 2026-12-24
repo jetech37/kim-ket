@@ -8,7 +8,8 @@ Notable changes, newest first, taken from the git history. The site has no versi
 - Search: `robots.txt`, `sitemap.xml`, and structured data generated from the page (Person, each service with its price, the FAQ).
 - Three of her YouTube classes as tap-to-play cards in the YouTube section (YouTube loads only on play).
 - A 1200×630 share card for link previews.
-- Tests grow to 16, including an axe accessibility check.
+- The skip link no longer peeks out as a thin dark bar at the top of the page; the home-screen icon is 17 KB instead of 128 KB.
+- Tests grow to 17, including an axe accessibility check.
 
 ## 2026-12-23
 - **Booking request form** in place of the general contact form:
