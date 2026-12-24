@@ -195,6 +195,19 @@
   .yt-body h2{font-size:clamp(1.9rem,4.4vw,2.9rem);font-weight:300;margin-bottom:.5em;}
   .yt-body p{color:var(--ink-soft);font-size:1.08rem;margin-bottom:1.4em;}
   @media (max-width:860px){.yt-grid{grid-template-columns:1fr}.yt-logo{max-width:260px}}
+  .videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;margin-top:clamp(2rem,5vw,3.2rem);}
+  .video{margin:0;display:grid;gap:.7rem;align-content:start;}
+  .video-play,.video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;overflow:hidden;background:var(--sage-deep);}
+  .video-play{position:relative;padding:0;cursor:pointer;box-shadow:0 18px 36px -24px rgba(47,58,48,.6);}
+  .video-play img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease;}
+  .video-play:hover img{transform:scale(1.03);}
+  .video-icon{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(245,239,227,.92);box-shadow:0 6px 20px rgba(0,0,0,.25);}
+  .video-icon::after{content:"";position:absolute;left:25px;top:19px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent #A14E2C;}
+  .video-play:focus-visible{outline:3px solid var(--terracotta);outline-offset:3px;}
+  .video figcaption{display:grid;gap:.15rem;}
+  .video figcaption b{font-weight:600;color:var(--sage-deep);line-height:1.35;}
+  .video figcaption span{font-size:.88rem;color:var(--ink-soft);}
+  @media (max-width:860px){.videos{grid-template-columns:1fr;max-width:520px;}}
   .about-body .sig{font-family:var(--display);font-style:italic;font-size:1.4rem;color:var(--terracotta-text);margin-top:.4em;}
 
   /* ---------- services ---------- */
@@ -509,6 +522,7 @@
       <a class="btn btn-solid" data-social="youtube" href="#" target="_blank" rel="noopener" hidden>Watch on YouTube</a>
     </div>
   </div>
+  <div class="wrap videos" id="videos" hidden></div>
 </section>
 
 <section class="band band-sage" id="words" hidden>
@@ -676,6 +690,11 @@
     formspreeId: "",    // optional: free Formspree form ID (e.g. "xyzabcd") to send without opening an email app
     bookingUrl: "",     // her Google Calendar booking page link (Appointment schedule → Share → copy link); without one, "Request a time" goes to the contact form
     youtube: "https://www.youtube.com/@flowithkimket", // her channel, FlowithKimKet
+    videos: [           // shown under "Practice with me anytime"; id = the part after watch?v= in a YouTube link
+      { id: "5_We3ZXLEFY", title: "Gentle yoga to relax, reset and release stress", length: "23 min" },
+      { id: "k4tZnPT5MbQ", title: "Mindful yoga flow for strength and balance", length: "38 min" },
+      { id: "0pSXfF_3He8", title: "Sound healing for deep sleep", length: "14 min" },
+    ],
     instagram: "",      // e.g. "https://instagram.com/yourhandle"
     portrait: "photos/kim.jpg", // About photo, 4:5 works best (her headshot is at the top of the page)
     photos: [           // e.g. { src: "photos/studio.jpg", alt: "Mats and candles in the studio" }
@@ -725,6 +744,32 @@
   // youtube
   document.querySelectorAll('[data-social="youtube"]').forEach((a) => { if (SITE.youtube) { a.href = SITE.youtube; a.hidden = false; } });
   if (SITE.youtube) $('#youtube').hidden = false;
+
+  // Her videos: a thumbnail and a play button; YouTube's player loads only when a visitor presses play.
+  if (SITE.youtube && SITE.videos && SITE.videos.length) {
+    const box = $('#videos');
+    const safe = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    box.innerHTML = SITE.videos.filter((v) => /^[\w-]{11}$/.test(v.id)).map((v) => `
+      <figure class="video">
+        <button type="button" class="video-play" data-id="${v.id}" aria-label="Play: ${safe(v.title)}">
+          <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+          <span class="video-icon" aria-hidden="true"></span>
+        </button>
+        <figcaption><b>${safe(v.title)}</b>${v.length ? `<span>${safe(v.length)}</span>` : ''}</figcaption>
+      </figure>`).join('');
+    box.hidden = false;
+    box.addEventListener('click', (e) => {
+      const b = e.target.closest('.video-play');
+      if (!b) return;
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0`;
+      f.title = b.getAttribute('aria-label').replace(/^Play: /, '');
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      b.replaceWith(f);
+      f.focus();
+    });
+  }
 
   // ── Booking request / question form ──────────────────────────────────
   // Practices and prices come from the service cards above, so there is one place to change them.

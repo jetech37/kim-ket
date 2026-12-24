@@ -6,7 +6,8 @@ Notable changes, newest first, taken from the git history. The site has no versi
 - Kim's headshot, in an arched frame with a "Trauma informed" badge, replaces the line drawing at the top; About shows her on the mat. WebP and smaller JPEG versions for speed.
 - Accessibility to WCAG AA: button and text contrast, a main landmark, a skip link, labelled navigation, underlined in-text links. axe reports zero violations.
 - Search: `robots.txt`, `sitemap.xml`, and structured data generated from the page (Person, each service with its price, the FAQ).
-- Tests grow to 14, including an axe accessibility check.
+- Three of her YouTube classes as tap-to-play cards in the YouTube section (YouTube loads only on play).
+- Tests grow to 15, including an axe accessibility check.
 
 ## 2026-12-23
 - **Booking request form** in place of the general contact form:

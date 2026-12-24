@@ -212,6 +212,17 @@ await test("structured data matches the visible services, prices and FAQ", async
   assert.ok(data["@graph"].some((n) => n["@type"] === "Person" && n.name === "Kim Ket"));
 });
 
+await test("her videos show as thumbnails; YouTube's player loads only when one is played", async () => {
+  const p = await open();
+  const cards = await p.$$eval(".video-play", (bs) => bs.map((b) => [b.dataset.id, b.getAttribute("aria-label")]));
+  assert.equal(cards.length, 3);
+  for (const [id, label] of cards) { assert.match(id, /^[\w-]{11}$/); assert.match(label, /^Play: /); }
+  assert.equal(await p.locator("#videos iframe").count(), 0, "no YouTube player before a visitor presses play");
+  await p.locator(".video-play").first().click();
+  const src = await p.getAttribute("#videos iframe", "src");
+  assert.equal(src, `https://www.youtube-nocookie.com/embed/${cards[0][0]}?autoplay=1&rel=0`);
+});
+
 await test("robots.txt and sitemap.xml point search engines at kimket.com", async () => {
   const robots = readFileSync(new URL("robots.txt", ROOT), "utf8");
   const sitemap = readFileSync(new URL("sitemap.xml", ROOT), "utf8");

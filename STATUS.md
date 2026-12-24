@@ -8,11 +8,11 @@ _Last updated: 2026-12-24_
 
 - **Page:** everything is in `index.html`. Kim's adjustable details (email, Formspree form, booking link, YouTube, About photo, gallery photos, testimonials) are in the `SITE` settings block near the bottom; anything left empty stays hidden.
 - **Images:** photos are in `photos/`; her FlowithKimKet logo and the site icons are in `assets/`.
-- **Tests:** `npm install`, then `npm test` runs 14 browser tests, including an automated accessibility check (axe). They use the Playwright installed on the machine and run locally, not in GitHub Actions.
+- **Tests:** `npm install`, then `npm test` runs 15 browser tests, including an automated accessibility check (axe). They use the Playwright installed on the machine and run locally, not in GitHub Actions.
 
 ## Ready to go live (waiting on Jet's yes)
 
-Branch **`overnight/polish`** holds two rounds of work. Its 14 tests pass, and it hasn't been merged, because merging publishes to Kim's live site.
+Branch **`overnight/polish`** holds two rounds of work. Its 15 tests pass, and it hasn't been merged, because merging publishes to Kim's live site.
 
 1. **Booking request form** (from the `ambition/booking-request` branch, already included):
    - a visitor picks a practice with its price, in person or online, the days and time of day that suit them, and whether it's a first session;
@@ -21,7 +21,8 @@ Branch **`overnight/polish`** holds two rounds of work. Its 14 tests pass, and i
    - for now it sends through the visitor's email app; it switches to Formspree or her calendar link once those exist.
 2. **Kim at the top of the page:** her headshot, in an arched frame with a "Trauma informed · teaching since 2016" badge, replaces the generic line drawing. The About section now shows her on the mat.
 3. **Accessibility:** every colour pair now passes WCAG AA (the main buttons were 3.96:1), and the page gains a main landmark, a skip link, labelled navigation and underlined in-text links. axe reports zero violations on desktop and phone.
-4. **Search basics:**
+4. **Her videos on the page (added 2026-12-24 morning):** three of her real YouTube classes appear under "Practice with me anytime": gentle yoga (23 min), a mindful flow (38 min) and sound healing for sleep (14 min). Each is a thumbnail with a play button; YouTube's player loads only when someone presses play. The list is `SITE.videos` and is easy to change.
+5. **Search basics:**
    - `robots.txt` and `sitemap.xml`;
    - structured data (Kim as a Person, each service with its price, the FAQ), generated from what the page shows so it can't disagree with it.
 
@@ -37,7 +38,10 @@ The live site has the headshot in About, credentials, FAQ, the YouTube section, 
 2. A Google Calendar appointment-schedule link for `SITE.bookingUrl`.
 3. A Formspree form ID for `SITE.formspreeId`, then send a test message.
 4. Two or three real testimonials, and a few photos for the gallery.
-5. Confirm the FAQ details that were written as placeholders:
+5. Ask Kim about two things her channel suggests (not put on the site, because they'd be guesses):
+   - **Sound healing:** she posts many sound-healing sessions, but it isn't one of the four services. Does she offer it, and at what price?
+   - **Possible location:** one video mentions a "serenity class @ Prema Shala". Is that where she teaches in person?
+6. Confirm the FAQ details that were written as placeholders:
    - whether she provides mats;
    - how her Reiki session runs;
    - whether she offers distance Reiki;
@@ -47,7 +51,7 @@ The live site has the headshot in About, credentials, FAQ, the YouTube section, 
 
 - **Merge:** the yes above.
 - **Enforce HTTPS:** kim-ket repo → Settings → Pages → **Enforce HTTPS**. `http://kimket.com` still loads without redirecting.
-- **Kim's items:** collect items 1–5 above from Kim.
+- **Kim's items:** collect items 1–6 above from Kim.
 
 ## Keeping this file
 
