@@ -12,7 +12,7 @@ _Last updated: 2026-12-24_
 
 ## Released 2026-12-24 (now live)
 
-Released to kimket.com on 2026-12-24 at Jet's request ("release anything unreleased"); `main` was fast-forwarded from the `overnight/polish` branch, which has since been deleted. Its 17 tests passed before release, and the live page was checked in a browser afterwards with no errors. The FAQ was unchanged by this release.
+Released to kimket.com on 2026-12-24 at Jet's request ("release anything unreleased"); `main` was fast-forwarded from the `overnight/polish` branch. That branch is now fully contained in `main`, so it can be deleted with nothing lost; this session's GitHub access refuses branch deletion (HTTP 403), so Jet deletes it on GitHub to get back to `main` only. The `ambition/booking-request` branch is also fully contained in `main`. Its 17 tests passed before release, and the live page was checked in a browser afterwards with no errors. The FAQ was unchanged by this release.
 
 1. **Booking request form:**
    - a visitor picks a practice with its price, in person or online, the days and time of day that suit them, and whether it's a first session;
