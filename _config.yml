@@ -6,4 +6,5 @@ exclude:
   - VERSION_HISTORY.md
   - README.md
   - package.json
+  - package-lock.json
   - tests
