@@ -2,6 +2,10 @@
 
 Notable changes, newest first, taken from the git history. The site has no version numbers; it publishes whenever `main` changes.
 
+## 2026-12-24: trauma informed moved out of the spotlight
+
+- At Jet's request, "trauma informed" is no longer one of the first things visitors see. The photo badge now says "Trained in Rishikesh", and the phrase is gone from the page descriptions, share card, Yoga card, About intro and footer. It stays lower down, in her certifications (moved below her Rishikesh and 200-hour trainings) and as the last FAQ question.
+
 ## 2026-12-24: sharper About photo
 
 - The About photo is the new upscaled version: 1200px for sharp screens and 720px for the rest (was 600px).

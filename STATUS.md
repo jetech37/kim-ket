@@ -4,7 +4,7 @@ _Last updated: 2026-12-24_
 
 ## What this is
 
-**https://kimket.com**, Kim Ket's website for trauma-informed yoga, Reiki, meditation and tarot, in person and online. It's a single static page published by GitHub Pages from this repo's `main` branch (`jetech37/kim-ket`, public).
+**https://kimket.com**, Kim Ket's website for yoga, Reiki, meditation and tarot, in person and online. It's a single static page published by GitHub Pages from this repo's `main` branch (`jetech37/kim-ket`, public).
 
 - **Page:** everything is in `index.html`. Kim's adjustable details (email, Formspree form, booking link, YouTube, About photo, gallery photos, testimonials) are in the `SITE` settings block near the bottom; anything left empty stays hidden.
 - **Images:** photos are in `photos/`; her FlowithKimKet logo and the site icons are in `assets/`.
@@ -19,7 +19,7 @@ Released to kimket.com on 2026-12-24 at Jet's request ("release anything unrelea
    - they can add a phone number and a note, see a summary, and send;
    - an "Ask a question" mode covers everything else, and the "Book …" links preselect the practice;
    - for now it sends through the visitor's email app; it switches to Formspree or her calendar link once those exist.
-2. **Kim at the top of the page:** her headshot, in an arched frame with a "Trauma informed · teaching since 2016" badge, replaces the generic line drawing. The About section now shows her on the mat.
+2. **Kim at the top of the page:** her headshot, in an arched frame with a "Trained in Rishikesh · teaching since 2016" badge, replaces the generic line drawing. The About section now shows her on the mat.
 3. **Accessibility:** every colour pair now passes WCAG AA (the main buttons were 3.96:1), and the page gains a main landmark, a skip link, labelled navigation and underlined in-text links. axe reports zero violations on desktop and phone.
 4. **Her videos on the page (added 2026-12-24 morning):** three of her real YouTube classes appear under "Practice with me anytime": gentle yoga (23 min), a mindful flow (38 min) and sound healing for sleep (14 min). Each is a thumbnail with a play button; YouTube's player loads only when someone presses play. The list is `SITE.videos` and is easy to change.
 5. **Link previews:** sharing kimket.com in a text or on social media now shows a 1200×630 card with her photo, name and practices (`assets/og-card.jpg`), not a tall cropped portrait.
@@ -29,6 +29,8 @@ Released to kimket.com on 2026-12-24 at Jet's request ("release anything unrelea
 
 Also live from before: credentials, FAQ, the YouTube section and payment methods.
 
+
+**Tone (Jet, 2026-12-24):** "trauma informed" should not be front and center; it feels too Western for Kim's philosophy. It appears only in her certifications list and the last FAQ question. Keep it out of the hero, descriptions, share card, service cards and footer.
 ## What's next (needs Kim)
 
 1. Her location for in-person sessions (town or area, studio or home visits). Then add it to the page and to the structured data.
