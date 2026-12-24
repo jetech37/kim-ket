@@ -7,7 +7,8 @@ Notable changes, newest first, taken from the git history. The site has no versi
 - Accessibility to WCAG AA: button and text contrast, a main landmark, a skip link, labelled navigation, underlined in-text links. axe reports zero violations.
 - Search: `robots.txt`, `sitemap.xml`, and structured data generated from the page (Person, each service with its price, the FAQ).
 - Three of her YouTube classes as tap-to-play cards in the YouTube section (YouTube loads only on play).
-- Tests grow to 15, including an axe accessibility check.
+- A 1200×630 share card for link previews.
+- Tests grow to 16, including an axe accessibility check.
 
 ## 2026-12-23
 - **Booking request form** in place of the general contact form:

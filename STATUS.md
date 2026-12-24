@@ -8,11 +8,11 @@ _Last updated: 2026-12-24_
 
 - **Page:** everything is in `index.html`. Kim's adjustable details (email, Formspree form, booking link, YouTube, About photo, gallery photos, testimonials) are in the `SITE` settings block near the bottom; anything left empty stays hidden.
 - **Images:** photos are in `photos/`; her FlowithKimKet logo and the site icons are in `assets/`.
-- **Tests:** `npm install`, then `npm test` runs 15 browser tests, including an automated accessibility check (axe). They use the Playwright installed on the machine and run locally, not in GitHub Actions.
+- **Tests:** `npm install`, then `npm test` runs 16 browser tests, including an automated accessibility check (axe). They use the Playwright installed on the machine and run locally, not in GitHub Actions.
 
 ## Ready to go live (waiting on Jet's yes)
 
-Branch **`overnight/polish`** holds two rounds of work. Its 15 tests pass, and it hasn't been merged, because merging publishes to Kim's live site.
+Branch **`overnight/polish`** holds two rounds of work. Its 16 tests pass, and it hasn't been merged, because merging publishes to Kim's live site.
 
 1. **Booking request form** (from the `ambition/booking-request` branch, already included):
    - a visitor picks a practice with its price, in person or online, the days and time of day that suit them, and whether it's a first session;
@@ -22,7 +22,8 @@ Branch **`overnight/polish`** holds two rounds of work. Its 15 tests pass, and i
 2. **Kim at the top of the page:** her headshot, in an arched frame with a "Trauma informed · teaching since 2016" badge, replaces the generic line drawing. The About section now shows her on the mat.
 3. **Accessibility:** every colour pair now passes WCAG AA (the main buttons were 3.96:1), and the page gains a main landmark, a skip link, labelled navigation and underlined in-text links. axe reports zero violations on desktop and phone.
 4. **Her videos on the page (added 2026-12-24 morning):** three of her real YouTube classes appear under "Practice with me anytime": gentle yoga (23 min), a mindful flow (38 min) and sound healing for sleep (14 min). Each is a thumbnail with a play button; YouTube's player loads only when someone presses play. The list is `SITE.videos` and is easy to change.
-5. **Search basics:**
+5. **Link previews:** sharing kimket.com in a text or on social media now shows a 1200×630 card with her photo, name and practices (`assets/og-card.jpg`), not a tall cropped portrait.
+6. **Search basics:**
    - `robots.txt` and `sitemap.xml`;
    - structured data (Kim as a Person, each service with its price, the FAQ), generated from what the page shows so it can't disagree with it.
 

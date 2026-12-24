@@ -223,6 +223,16 @@ await test("her videos show as thumbnails; YouTube's player loads only when one 
   assert.equal(src, `https://www.youtube-nocookie.com/embed/${cards[0][0]}?autoplay=1&rel=0`);
 });
 
+await test("link previews use a 1200x630 share card that exists", async () => {
+  const p = await open();
+  const url = await p.$eval('meta[property="og:image"]', (m) => m.content);
+  const file = new URL(url).pathname.slice(1);
+  readFileSync(new URL(file, ROOT));
+  const size = await p.evaluate(async (f) => { const i = new Image(); i.src = f; await i.decode(); return [i.naturalWidth, i.naturalHeight]; }, "/" + file);
+  assert.deepEqual(size, [1200, 630]);
+  assert.equal(await p.$eval('meta[name="twitter:card"]', (m) => m.content), "summary_large_image");
+});
+
 await test("robots.txt and sitemap.xml point search engines at kimket.com", async () => {
   const robots = readFileSync(new URL("robots.txt", ROOT), "utf8");
   const sitemap = readFileSync(new URL("sitemap.xml", ROOT), "utf8");
