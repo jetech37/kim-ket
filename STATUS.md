@@ -12,7 +12,7 @@ _Last updated: 2026-12-24_
 
 ## Ready to go live (waiting on Jet's yes)
 
-Branch **`overnight/polish`** holds two rounds of work. Its 17 tests pass, and it hasn't been merged, because merging publishes to Kim's live site.
+Branch **`overnight/polish`** holds all of the night's work on her site. Its 17 tests pass, and it hasn't been merged, because merging publishes to Kim's live site.
 
 1. **Booking request form** (from the `ambition/booking-request` branch, already included):
    - a visitor picks a practice with its price, in person or online, the days and time of day that suit them, and whether it's a first session;
@@ -28,6 +28,8 @@ Branch **`overnight/polish`** holds two rounds of work. Its 17 tests pass, and i
    - structured data (Kim as a Person, each service with its price, the FAQ), generated from what the page shows so it can't disagree with it.
 
 **Jet's one-line yes:** "Merge kim-ket overnight/polish into main." That fast-forwards `main` to the branch, and kimket.com updates a minute or two later.
+
+**Why this branch still exists:** Jet wants `main` as the only branch. The plan was to save this work as a tag and delete the branch, but this session's GitHub access refuses tag pushes, so the branch stays. It goes away once it's merged, or once Jet tags it himself.
 
 ## Live now (main)
 
