@@ -710,7 +710,9 @@
   $('#year').textContent = new Date().getFullYear();
 
   // portrait
-  if (SITE.portrait) $('#portrait').innerHTML = `<img src="${SITE.portrait}" alt="Kim Ket">`;
+  if (SITE.portrait) $('#portrait').innerHTML = SITE.portrait === 'photos/kim.jpg'
+    ? `<img src="photos/kim.jpg" srcset="photos/kim-720.jpg 720w, photos/kim.jpg 1200w" sizes="(max-width: 880px) 92vw, 520px" width="1200" height="1500" alt="Kim Ket smiling on her yoga mat, hands at her heart" loading="lazy">`
+    : `<img src="${SITE.portrait}" alt="Kim Ket">`;
 
   // gallery: first photo large, third tall, the rest regular tiles
   if (SITE.photos.length) {

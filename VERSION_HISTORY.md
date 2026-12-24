@@ -2,6 +2,10 @@
 
 Notable changes, newest first, taken from the git history. The site has no version numbers; it publishes whenever `main` changes.
 
+## 2026-12-24: sharper About photo
+
+- The About photo is the new upscaled version: 1200px for sharp screens and 720px for the rest (was 600px).
+
 ## 2026-12-24 (released 2026-12-24)
 - Kim's headshot, in an arched frame with a "Trauma informed" badge, replaces the line drawing at the top; About shows her on the mat. WebP and smaller JPEG versions for speed.
 - Accessibility to WCAG AA: button and text contrast, a main landmark, a skip link, labelled navigation, underlined in-text links. axe reports zero violations.
