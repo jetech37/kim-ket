@@ -1,43 +1,43 @@
 # Status: Kim Ket website
 
-_Last updated: 2026-12-23_
+_Last updated: 2026-12-24_
 
 ## What this is
 
-**https://kimket.com**, Kim Ket's website for trauma-informed yoga, Reiki, meditation and tarot, in person and online. It's a single static page published by GitHub Pages from this repo's `main` branch (`jetech37/kim-ket`).
+**https://kimket.com**, Kim Ket's website for trauma-informed yoga, Reiki, meditation and tarot, in person and online. It's a single static page published by GitHub Pages from this repo's `main` branch (`jetech37/kim-ket`, public).
 
-- **Page:** everything is in `index.html`. Kim's adjustable details (email, Formspree form, booking link, YouTube, portrait, gallery photos, testimonials) are in the `SITE` settings block near the bottom; anything left empty stays hidden.
+- **Page:** everything is in `index.html`. Kim's adjustable details (email, Formspree form, booking link, YouTube, About photo, gallery photos, testimonials) are in the `SITE` settings block near the bottom; anything left empty stays hidden.
 - **Images:** photos are in `photos/`; her FlowithKimKet logo and the site icons are in `assets/`.
+- **Tests:** `npm install`, then `npm test` runs 14 browser tests, including an automated accessibility check (axe). They use the Playwright installed on the machine and run locally, not in GitHub Actions.
 
-## Where it stands
+## Ready to go live (waiting on Jet's yes)
 
-- **Live** at kimket.com and www.kimket.com, with HTTPS working. GoDaddy's parking records are gone.
-- **On the page:**
-  - a hero and her headshot;
-  - an About section with her story, her Rishikesh Yogpeeth training and a training and certifications list;
-  - four services with prices (the same in person or online);
-  - a "Practice with me anytime" section with her YouTube logo and link;
-  - booking and contact, with Venmo, Cash App and Zelle listed (see the booking request form below);
-  - an eight-question FAQ;
-  - a YouTube link in the footer.
-- **Booking request form** (new 2026-12-23):
-  - a visitor picks a practice (with its price), in person or online, the days and times that suit them, and whether it's their first session;
-  - they can add a phone number and a note, and see a summary before sending;
-  - an "Ask a question" mode covers everything else;
-  - the "Book …" links on the service cards preselect the practice.
-- **Where requests go:** for now the form opens the visitor's own email app, with a subject like "Booking request: Reiki · Online", addressed to kimsokun.ket@gmail.com. With a Formspree ID it sends from the page instead; with a calendar link, "Request a time" opens her calendar and the form stays as the alternative.
-- **Tests:** `npm test` runs 10 browser tests of the page and the form, using the Playwright installed on the machine.
-- **Hidden until filled in:** the gallery and the testimonials section.
+Branch **`overnight/polish`** holds two rounds of work. Its 14 tests pass, and it hasn't been merged, because merging publishes to Kim's live site.
 
-## What's next
+1. **Booking request form** (from the `ambition/booking-request` branch, already included):
+   - a visitor picks a practice with its price, in person or online, the days and time of day that suit them, and whether it's a first session;
+   - they can add a phone number and a note, see a summary, and send;
+   - an "Ask a question" mode covers everything else, and the "Book …" links preselect the practice;
+   - for now it sends through the visitor's email app; it switches to Formspree or her calendar link once those exist.
+2. **Kim at the top of the page:** her headshot, in an arched frame with a "Trauma informed · teaching since 2016" badge, replaces the generic line drawing. The About section now shows her on the mat.
+3. **Accessibility:** every colour pair now passes WCAG AA (the main buttons were 3.96:1), and the page gains a main landmark, a skip link, labelled navigation and underlined in-text links. axe reports zero violations on desktop and phone.
+4. **Search basics:**
+   - `robots.txt` and `sitemap.xml`;
+   - structured data (Kim as a Person, each service with its price, the FAQ), generated from what the page shows so it can't disagree with it.
 
-Mostly content from Kim:
+**Jet's one-line yes:** "Merge kim-ket overnight/polish into main." That fast-forwards `main` to the branch, and kimket.com updates a minute or two later.
 
-1. Her location for in-person sessions (town or area, studio or home visits). Then add it to the page, plus the location details Google reads.
+## Live now (main)
+
+The live site has the headshot in About, credentials, FAQ, the YouTube section, payment methods and the original contact form (which opens the visitor's email app).
+
+## What's next (needs Kim)
+
+1. Her location for in-person sessions (town or area, studio or home visits). Then add it to the page and to the structured data.
 2. A Google Calendar appointment-schedule link for `SITE.bookingUrl`.
 3. A Formspree form ID for `SITE.formspreeId`, then send a test message.
 4. Two or three real testimonials, and a few photos for the gallery.
-5. Confirm the details in the FAQ that were written as placeholders:
+5. Confirm the FAQ details that were written as placeholders:
    - whether she provides mats;
    - how her Reiki session runs;
    - whether she offers distance Reiki;
@@ -45,10 +45,10 @@ Mostly content from Kim:
 
 ## Blocked or waiting on Jet
 
+- **Merge:** the yes above.
 - **Enforce HTTPS:** kim-ket repo → Settings → Pages → **Enforce HTTPS**. `http://kimket.com` still loads without redirecting.
 - **Kim's items:** collect items 1–5 above from Kim.
-- **Optional:** verify kimket.com in the GitHub account's Pages settings (a TXT record at GoDaddy).
 
 ## Keeping this file
 
-Rewrite this file when the project's status changes. Before rewriting, append the current version to `STATUS_HISTORY.md` under its date. Record notable changes in `VERSION_HISTORY.md`. These files, `README.md`, `package.json` and `tests/` are kept off the published site by `_config.yml`.
+Rewrite this file when the project's status changes. Before rewriting, append the current version to `STATUS_HISTORY.md` under its date. Record notable changes in `VERSION_HISTORY.md`. These files, `README.md`, `package.json`, `package-lock.json` and `tests/` are kept off the published site by `_config.yml`.
